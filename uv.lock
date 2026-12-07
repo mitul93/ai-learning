@@ -217,7 +217,7 @@ nvtx = [
 [[package]]
 name = "d2l"
 version = "0.1.0"
-source = { virtual = "d2l" }
+source = { editable = "d2l" }
 
 [[package]]
 name = "debugpy"
