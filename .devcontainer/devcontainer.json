@@ -25,8 +25,7 @@
 		"XDG_RUNTIME_DIR": "${localEnv:XDG_RUNTIME_DIR}",
 		"WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
 		"QT_QPA_PLATFORM": "wayland",
-		"MPLBACKEND": "qtagg", // qtagg backend for matplotlib,
-		"PYTHONPATH": "/${localWorkspaceFolderBasename}"
+		"MPLBACKEND": "qtagg" // qtagg backend for matplotlib,
 	},
 	"workspaceMount": "source=${localWorkspaceFolder},target=/${localWorkspaceFolderBasename},type=bind,consistency=cached",
 	"workspaceFolder": "/${localWorkspaceFolderBasename}",

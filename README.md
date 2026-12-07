@@ -86,8 +86,6 @@ This repository uses [uv](https://docs.astral.sh/uv/) for dependency management.
 
 - **Flat, not packaged.** Folders like `d2l/` are plain directories of scripts and notebooks. They have no `[build-system]`, are never built or installed, and nothing is published.
 - **Workspace members are for dependencies only.** `uv sync` manages project dependency and the dependency of all workspaces of the project. This means that there is no need to `uv sync --all-packages`.
-- **Imports work via `PYTHONPATH`.** The devcontainer sets `PYTHONPATH=/ai-learning` (see [devcontainer.json](.devcontainer/devcontainer.json)). Code can use absolute imports from the repo root, such as `from d2l.models.alexnet import AlexNet`.
-- **Outside the devcontainer**, set it yourself.
 
 ## Questions or Suggestions?
 
