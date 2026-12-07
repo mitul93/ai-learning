@@ -4,7 +4,7 @@
     },
     "python.defaultInterpreterPath": "${env:HOME}/.venv/bin/python",
     "python-envs.workspaceSearchPaths": [
-        "${env:HOME}/.venv/bin/python"
+        "${env:HOME}/.venv/"
     ],
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff",
@@ -14,6 +14,7 @@
         "editor.defaultFormatter": "charliermarsh.ruff",
         "editor.formatOnSave": true
     },
+    "jupyter.notebookFileRoot": "${workspaceFolder}",
     "notebook.formatOnSave.enabled": true,
     "telemetry.feedback.enabled": false,
     "telemetry.editStats.details.enabled": false,
