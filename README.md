@@ -54,6 +54,11 @@ This repository uses [uv](https://docs.astral.sh/uv/) for dependency management.
 **GPU and CUDA compatibility:** If you use a different GPU or CUDA version, revisit the [uv PyTorch integration guide](https://docs.astral.sh/uv/guides/integration/pytorch/) and adjust the PyTorch index configuration in `pyproject.toml` accordingly.
 
 ### Some useful uv commands
+
+- **Add new project in workspace**
+  ```bash
+  uv init --bare <project_name>
+  ```
 - **Install dependencies for all projects:**
   ```bash
   uv sync --all-packages
