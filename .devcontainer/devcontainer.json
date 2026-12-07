@@ -1,0 +1,46 @@
+{
+	"name": "ai-learning",
+	"build": {
+		"context": "..",
+		"dockerfile": "Containerfile"
+	},
+	"containerUser": "devcontainer",
+	"userEnvProbe": "loginInteractiveShell",
+	"updateRemoteUserUID": true,
+	// "postStartCommand": "uv sync --frozen --no-install-project --all-packages",
+	"runArgs": [
+		"--rm",
+		"-it",
+		"--memory",
+		"8g",
+		"--memory-swap",
+		"8g",
+		"--cpus",
+		"4",
+		"--device=nvidia.com/gpu=all" // podman
+		// "--device=all" 			  // docker
+	],
+	"containerEnv": {
+		// For GUI applications
+		"XDG_RUNTIME_DIR": "${localEnv:XDG_RUNTIME_DIR}",
+		"WAYLAND_DISPLAY": "${localEnv:WAYLAND_DISPLAY}",
+		"QT_QPA_PLATFORM": "wayland",
+		"MPLBACKEND": "qtagg" // qtagg backend for matplotlib
+	},
+	"workspaceMount": "source=${localWorkspaceFolder},target=/${localWorkspaceFolderBasename},type=bind,consistency=cached",
+	"workspaceFolder": "/${localWorkspaceFolderBasename}",
+	"mounts": [
+		// For GUI applications
+		"source=${localEnv:XDG_RUNTIME_DIR}/${localEnv:WAYLAND_DISPLAY},target=${localEnv:XDG_RUNTIME_DIR}/${localEnv:WAYLAND_DISPLAY},type=bind,consistency=cached"
+	],
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-python.debugpy",
+				"ms-toolsai.jupyter",
+				"charliermarsh.ruff"
+			]
+		}
+	}
+}
