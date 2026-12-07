@@ -7,6 +7,7 @@ dependencies = []
 [tool.uv.workspace]
 members = [
     "d2l",
+    "learnpytorch-io",
 ]
 
 [tool.uv.sources]
