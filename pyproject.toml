@@ -6,12 +6,6 @@ dependencies = ["torch>=2.14.1",
                 "torchvision>=0.29.1",
                 ]
 
-[tool.uv.workspace]
-members = [
-    "d2l",
-    "learnpytorch-io",
-]
-
 [tool.uv.sources]
 torch = [
   { index = "pytorch-cu130", marker = "sys_platform == 'linux'" },
@@ -27,9 +21,11 @@ explicit = true
 
 [tool.uv]
 package = false
+default-groups = ["dev", "d2l"]
 
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
     "ruff>=0.17.6",
 ]
+d2l = []

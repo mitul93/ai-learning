@@ -6,13 +6,6 @@ resolution-markers = [
     "sys_platform != 'linux'",
 ]
 
-[manifest]
-members = [
-    "ai-learning",
-    "d2l",
-    "learnpytorch-io",
-]
-
 [[package]]
 name = "ai-learning"
 version = "0.1.0"
@@ -215,11 +208,6 @@ nvtx = [
 ]
 
 [[package]]
-name = "d2l"
-version = "0.1.0"
-source = { editable = "d2l" }
-
-[[package]]
 name = "debugpy"
 version = "1.8.22"
 source = { registry = "https://pypi.org/simple" }
@@ -372,11 +360,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/02/49/9d1284d0dc65e2c75
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e7/e7/80988e32bf6f73919a113473a604f5a8f09094de312b9d52b79c2df7612b/jupyter_core-5.9.1-py3-none-any.whl", hash = "sha256:ebf87fdc6073d142e114c72c9e29a9d7ca03fad818c5d300ce2adc1fb0743407", size = 29032, upload-time = "2025-10-16T19:19:16.783Z" },
 ]
-
-[[package]]
-name = "learnpytorch-io"
-version = "0.1.0"
-source = { virtual = "learnpytorch-io" }
 
 [[package]]
 name = "markupsafe"
