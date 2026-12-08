@@ -50,7 +50,7 @@ RUN --mount=type=bind,source=pyproject.toml,target=/tmp/uv-project/pyproject.tom
     --mount=type=bind,source=.python-version,target=/tmp/uv-project/.python-version \
     --mount=type=cache,target=/tmp/uv-cache,id=uv-cache,uid=${USER_UID},gid=${USER_GID},sharing=locked \
     UV_CACHE_DIR=/tmp/uv-cache \
-    uv sync --project /tmp/uv-project --frozen --no-install-project --no-install-workspace
+    uv sync --project /tmp/uv-project --frozen --no-install-project
     
 # working directory
 ARG REPOSITORY_NAME=ai-learning
