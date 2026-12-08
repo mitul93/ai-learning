@@ -35,3 +35,6 @@ class AlexNet(nn.Module):
         if type(module) in (nn.Linear, nn.Conv2d):
             nn.init.kaiming_normal_(module.weight, nonlinearity="relu")
             nn.init.zeros_(module.bias)
+
+    def forward(self, x):
+        return self.net(x)
