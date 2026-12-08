@@ -44,10 +44,9 @@ For example, the following configuration allocates 8 GB of memory and 4 CPUs:
 
 This repository uses [uv](https://docs.astral.sh/uv/) for dependency management.
 
-- All learning projects are organized into a single **uv workspace**, sharing a common dependency resolution and virtual environment.
-- Common dependencies used across projects (e.g., `torch` and `torchvision`) are managed at the repository root to simplify dependency management and avoid duplication.
-- Each learning project has its own `pyproject.toml` to declare project-specific dependencies.
-- A single `uv.lock` file at the repository root ensures consistent and reproducible dependency resolution across the workspace.
+- This repository is organized into a single **uv project**.
+- A single `uv.lock` file at the repository root ensures consistent and reproducible dependency resolution.
+- Dependencies are managed in group and group is individual project name. Example `d2l`, `learnpytorch-io`
 - All projects use the same virtual environment: `${env:HOME}/.venv/bin/python`.
 
 
@@ -55,37 +54,36 @@ This repository uses [uv](https://docs.astral.sh/uv/) for dependency management.
 
 ### Some useful uv commands
 
-- **Add new project in workspace**
+- **Install dependencies for default groups:**
   ```bash
-  uv init --bare <project_name>
-  ```
-  Make sure to update `tool.uv.workspace` in [pyproject.toml](pyproject.toml)
-- **Install dependencies for all projects:**
-  ```bash
-  uv sync --all-packages
+  uv sync
   ```
 
-- **Run a command in a specific project:**
+  - **Install dependencies for all groups:**
   ```bash
-  uv run --package <project-name> <command>
+  uv sync --all-groups
   ```
-
-- **Add dependencies:**
-  ```bash
-  # Add a dependency to a specific project
-  uv add --package <project-name> <dependency>
 
   # Add a common dependency at the repository root
+  ```bash
   uv add <dependency>
+  ```
 
-  # Add a development dependency
-  uv add --dev <dependency>
+  # Add a dependency to group
+  ```bash
+  uv add --group <dependency group> <dependency>
+  uv add --group d2l torchvision
+  ```
+
+  # Add dependency group to default group in pyproject.toml
+  ```toml
+  [tool.uv]
+  default-groups = ["dev", "d2l", "new_group"]
   ```
 
 ### Project structure considerations
 
 - **Flat, not packaged.** Folders like `d2l/` are plain directories of scripts and notebooks. They have no `[build-system]`, are never built or installed, and nothing is published.
-- **Workspace members are for dependencies only.** `uv sync` manages project dependency and the dependency of all workspaces of the project. This means that there is no need to `uv sync --all-packages`.
 
 ## Questions or Suggestions?
 
