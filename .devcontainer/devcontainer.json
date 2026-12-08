@@ -7,7 +7,6 @@
 	"containerUser": "devcontainer",
 	"userEnvProbe": "loginInteractiveShell",
 	"updateRemoteUserUID": true,
-	"postStartCommand": "uv sync --frozen --no-install-project --all-packages",
 	"runArgs": [
 		"--rm",
 		"-it",
