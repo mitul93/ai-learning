@@ -46,7 +46,7 @@ This repository uses [uv](https://docs.astral.sh/uv/) for dependency management.
 
 - This repository is organized into a single **uv project**.
 - A single `uv.lock` file at the repository root ensures consistent and reproducible dependency resolution.
-- Dependencies are managed in group and group is individual project name. Example `d2l`, `learnpytorch-io`
+- Dependencies are managed in group and group is individual project name. Example `d2l`, `learnpytorch_io`
 - All projects use the same virtual environment: `${env:HOME}/.venv/bin/python`.
 
 
