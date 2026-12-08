@@ -29,3 +29,6 @@ dev = [
     "ruff>=0.17.6",
 ]
 d2l = []
+
+[tool.ruff]
+cache-dir = "build/ruff_cache"
