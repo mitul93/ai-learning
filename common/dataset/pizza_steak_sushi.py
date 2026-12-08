@@ -4,9 +4,11 @@ from pathlib import Path
 
 import requests
 
+from common.dataset.util import get_image_dataloader, get_image_dataset
+
 
 def download_data(
-    destination: Path,
+    destination: str | Path,
     source: str = "https://github.com/mrdbourke/pytorch-deep-learning/raw/main/data/pizza_steak_sushi.zip",
     remove_source: bool = True,
 ) -> Path:
