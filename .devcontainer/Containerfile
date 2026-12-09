@@ -33,6 +33,10 @@ RUN groupadd --gid ${USER_GID} ${USERNAME} &&\
     usermod -aG sudo ${USERNAME} && \
     echo "${USERNAME}:${USERNAME}_super_user" | chpasswd
 
+RUN mkdir -p /run/user/${USER_UID} \
+    && chown ${USER_UID}:${USER_GID} /run/user/${USER_UID} \
+    && chmod 700 /run/user/${USER_UID}
+
 # user
 USER ${USERNAME}
 
