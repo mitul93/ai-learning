@@ -2,6 +2,7 @@ import math
 
 import torch
 import torch.nn.functional as F
+from torch import nn
 
 
 def scaled_dot_product_attention(
@@ -42,3 +43,53 @@ def scaled_dot_product_attention(
 
     # [..., N_q, d_v]
     return output
+
+
+class MultiHeadAttention(nn.Module):
+    def __init__(self, h, d_model, d_k, d_v, d_q_in=None, d_k_in=None, d_v_in=None):
+        super().__init__()
+
+        d_q_in = d_q_in or d_model
+        d_k_in = d_k_in or d_model
+        d_v_in = d_v_in or d_model
+
+        # number of heads
+        self.h = h
+
+        # Independent projections for each head
+        self.W_Q = nn.ModuleList([nn.Linear(d_q_in, d_k, bias=False) for _ in range(h)])
+        self.W_K = nn.ModuleList([nn.Linear(d_k_in, d_k, bias=False) for _ in range(h)])
+        self.W_V = nn.ModuleList([nn.Linear(d_v_in, d_v, bias=False) for _ in range(h)])
+
+        # Final output projection
+        self.W_O = nn.Linear(h * d_v, d_model, bias=False)
+
+    def forward(self, Q, K, V, mask=None):
+        """
+        Q: [B, N_q, d_q_in]
+        K: [B, N_k, d_k_in]
+        V: [B, N_k, d_v_in]
+
+        output: [B, N_q, d_model]
+        """
+
+        heads = []
+
+        # Calculate each attention head
+        for i in range(self.h):
+            Q_i = self.W_Q[i](Q)  # [B, N_q, d_k]
+            K_i = self.W_K[i](K)  # [B, N_k, d_k]
+            V_i = self.W_V[i](V)  # [B, N_k, d_v]
+
+            # [B, N_q, d_v]
+            head_i = scaled_dot_product_attention(Q_i, K_i, V_i, mask)
+
+            heads.append(head_i)
+
+        # Concatenate all heads [B, N_q, d_v] -> [B, N_q, h * d_v]
+        head = torch.cat(heads, dim=-1)
+
+        # Final projection  [B, N_q, d_model]
+        output = self.W_O(head)
+
+        return output
