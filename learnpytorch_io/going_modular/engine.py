@@ -8,6 +8,7 @@ def train_step(
     loss_fn: torch.nn.Module,
     optimizer: torch.optim.Optimizer,
     device: torch.device,
+    scheduler: torch.optim.lr_scheduler.LRScheduler | None = None,
 ) -> tuple[float, float]:
     """Trains a PyTorch model for a single epoch.
 
@@ -57,6 +58,10 @@ def train_step(
 
         # optimizer step
         optimizer.step()
+
+        # Step the learning rate scheduler (if provided)
+        if scheduler is not None:
+            scheduler.step()
 
         # accuracy metrics
         y_pred_class = torch.argmax(torch.softmax(y_pred, dim=1), dim=1)
@@ -121,6 +126,7 @@ def train(
     loss_fn: torch.nn.Module,
     epochs: int,
     device: torch.device,
+    scheduler: torch.optim.lr_scheduler.LRScheduler | None = None,
 ) -> dict[str, list]:
     """Trains and tests a PyTorch model.
 
@@ -166,6 +172,7 @@ def train(
             loss_fn=loss_fn,
             optimizer=optimizer,
             device=device,
+            scheduler=scheduler,
         )
 
         test_loss, test_acc = test_step(
