@@ -31,6 +31,7 @@ class AlexNet(nn.Module):
             nn.LazyLinear(num_classes),
         )
 
+    # Lazy layers requires a dry run before training
     def weight_init(self, module):
         if type(module) in (nn.Linear, nn.Conv2d):
             nn.init.kaiming_normal_(module.weight, nonlinearity="relu")
